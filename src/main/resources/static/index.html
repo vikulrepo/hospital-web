@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CityCare Hospital</title>
+<style>
+:root{color-scheme:light;--bg:#f5f9fa;--card:#fff;--text:#102a35;--muted:#526b75;--brand:#0b6e79;--on:#fff;--line:#d5e3e6;--alert:#b3261e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1d23;--card:#162a32;--text:#e7f1f3;--muted:#a4bcc3;--brand:#5cc5cf;--on:#06262b;--line:#29454f;--alert:#ff8a80}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-block:14px}
+nav a{color:var(--text);text-decoration:none;margin-right:18px}
+.logo{font-weight:700;font-size:1.3rem;color:var(--brand)}
+section{padding-block:56px;scroll-margin-top:70px}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px}
+h2{font-size:1.8rem;margin-bottom:24px}
+p{color:var(--muted)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;align-items:center}
+.btn{display:inline-block;background:var(--brand);color:var(--on);border:0;border-radius:6px;padding:12px 22px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;margin-top:20px}
+.emergency{border:2px solid var(--alert);border-radius:10px;padding:24px;background:var(--card)}
+.emergency a{display:block;font-size:2.6rem;font-weight:700;color:var(--alert);text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+label{display:grid;gap:4px;font-weight:600}
+input,select,textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text)}
+.full{grid-column:1/-1}
+footer{border-top:1px solid var(--line);padding-block:28px}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <span class="logo">✚ CityCare Hospital</span>
+    <div>
+      <a href="#departments">Departments</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#appointment">Appointment</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Care for your whole family, day and night</h1>
+      <p>Specialist doctors, modern diagnostics and a 24-hour emergency department under one roof.</p>
+      <a class="btn" href="#appointment">Book an appointment</a>
+    </div>
+    <div class="emergency">
+      <strong>Emergency or ambulance (India)</strong>
+      <a href="tel:112">112</a>
+      <p>Our emergency department is open 24 hours.</p>
+    </div>
+  </section>
+
+  <section id="departments">
+    <h2>Departments</h2>
+    <div class="grid">
+      <div class="card"><h3>Cardiology</h3><p>Heart check-ups, ECG, echo and cardiac care.</p></div>
+      <div class="card"><h3>Orthopaedics</h3><p>Fractures, joint pain and joint replacement.</p></div>
+      <div class="card"><h3>Paediatrics</h3><p>Child health, vaccination and newborn care.</p></div>
+      <div class="card"><h3>Neurology</h3><p>Headache, stroke, epilepsy and nerve disorders.</p></div>
+      <div class="card"><h3>Gynaecology</h3><p>Pregnancy care and women's health.</p></div>
+      <div class="card"><h3>General Medicine</h3><p>Fever, diabetes, blood pressure and routine care.</p></div>
+    </div>
+  </section>
+
+  <section id="doctors">
+    <h2>Our doctors</h2>
+    <div class="grid">
+      <div class="card"><h3>Dr. Ananya Sharma</h3><p>Cardiologist<br>Mon to Fri, 10 am to 2 pm</p></div>
+      <div class="card"><h3>Dr. Rahul Verma</h3><p>Orthopaedic surgeon<br>Mon to Sat, 11 am to 4 pm</p></div>
+      <div class="card"><h3>Dr. Priya Nair</h3><p>Paediatrician<br>Mon to Sat, 9 am to 1 pm</p></div>
+    </div>
+  </section>
+
+  <section id="appointment">
+    <h2>Book an appointment</h2>
+    <form id="apptForm">
+      <label>Patient name<input name="name" required></label>
+      <label>Phone number<input name="phone" type="tel" pattern="[0-9]{10}" title="Enter a 10-digit number" required></label>
+      <label>Department
+        <select name="department" required>
+          <option value="">Select a department</option>
+          <option>Cardiology</option><option>Orthopaedics</option><option>Paediatrics</option>
+          <option>Neurology</option><option>Gynaecology</option><option>General Medicine</option>
+        </select>
+      </label>
+      <label>Preferred date<input name="date" type="date" required></label>
+      <label class="full">Reason for visit<textarea name="message" rows="3"></textarea></label>
+      <div class="full">
+        <button class="btn" type="submit">Request appointment</button>
+        <p id="status" role="status"></p>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <strong>CityCare Hospital</strong>
+    <p>123 Health Road, Greater Noida, Uttar Pradesh<br>Phone: +91 00000 00000<br>Email: info@citycare.example</p>
+  </div>
+</footer>
+
+<script>
+const form = document.getElementById('apptForm');
+const statusEl = document.getElementById('status');
+
+const now = new Date();
+form.date.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const button = form.querySelector('button');
+  button.disabled = true;
+  statusEl.textContent = 'Sending your request…';
+  try {
+    const res = await fetch('api/appointments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    });
+    if (!res.ok) throw new Error(res.status);
+    form.reset();
+    statusEl.textContent = 'Request received. We will call you to confirm.';
+  } catch (err) {
+    statusEl.textContent = 'Your request was not sent. Please try again or call the hospital.';
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
